@@ -1,0 +1,65 @@
+
+:root{
+    --bg: tomato;
+    --card: #e9e9e9; /* abu muda */
+    --text: #222;
+    --muted: #777;
+    /* --accent: #00ff2a; */
+    --radius: 18px;
+    --shadow: 0 8px 24px rgba(6, 2, 46, 0.493);
+    --ring: 0 0 0 3px rgba(255, 99, 71, .35);
+}
+/* *{box-sizing:border-box} */
+html,body{height:100%}
+
+body{
+    margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: var(--bg);
+    color: var(--text);
+    display:grid; place-items:center;
+}
+
+.card{
+    width:min(92vw, 420px);
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px 16px 14px;
+    display:flex; flex-direction:column; gap:9px;
+}
+.header{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.date-pill{font-weight:600; font-variant-numeric:tabular-nums; padding:8px 10px; border-radius:12px; background:#fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);} 
+/* .controls{display:flex; align-items:center; gap:80000px} */
+button.icon{
+    border:none; background:#fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+    padding:8px 10px; border-radius:12px; cursor:pointer; font-size:18px; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:transform .06s ease; user-select:none;
+}
+
+button.icon:active{ transform: scale(.5); }
+button.icon:focus-visible{ outline:none; box-shadow:var(--ring); }
+
+.add-row{display:flex; gap:8px}
+.add-row input{
+    flex:1; padding:10px 12px; border-radius:12px; border:none; outline:none; background:#fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+    font-size:15px;
+}
+
+.add-row input:focus{ box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), var(--ring); }
+.error{ color:#b00020; font-size:12px; min-height:16px; padding-left:4px; }
+
+ul#list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+li.todo{ background:#fff; border-radius:12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); padding:8px 10px; display:flex; align-items:center; gap:10px; }
+li.todo input[type="checkbox"]{ width:18px; height:18px; }
+.todo-text{ flex:1; overflow:hidden; text-overflow:ellipsis; }
+.todo-text.done{ color:var(--muted); text-decoration: line-through; }
+.empty{ color:var(--muted); font-size:14px; text-align:center; padding:10px 0; }
+
+/* modal */
+.modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.32); display:none; align-items:center; justify-content:center; }
+.modal{ background:#fff; border-radius:14px; width:min(86vw, 360px); box-shadow:var(--shadow); padding:16px; }
+.modal h3{ margin:0 0 8px; font-size:18px; }
+.modal .actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+.btn{ padding:8px 12px; border-radius:10px; border:none; cursor:pointer; }
+.btn.danger{ background:#e53935; color:#fff; }
+.btn.ghost{ background:#eee; }
+.btn:focus-visible{ outline:none; box-shadow:var(--ring); }

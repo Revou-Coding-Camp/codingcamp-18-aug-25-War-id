@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ToDo List Sederhana</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+  <main class="card" aria-labelledby="title">
+    <div>
+      <h1>To-do List</h1>
+    </div>
+    <div class="header">
+      <div class="date-pill" id="today" aria-live="polite" title="Hari ini"></div>
+      <div class="controls">
+        <!-- tombol urut A-Z / Z-A (filter sort) -->
+        <button id="sortBtn" class="icon" aria-label="Urutkan" title="Urutkan A→Z">🔮</button>
+      </div>
+    </div>
+
+    <div class="add-row">
+      <input id="todoInput" type="text" placeholder="Tulis rencana kamu…" aria-label="Teks to do" />
+      <button id="addBtn" class="icon" aria-label="Tambah to do" title="Tambah">📌</button>
+    </div>
+    <div id="error" class="error" aria-live="polite"></div>
+
+    <ul id="list" aria-live="polite"></ul>
+    <div id="emptyState" class="empty">Belum ada to do.</div>
+  </main>
+
+  <!-- Modal Hapus -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal">
+      <h3 id="modalTitle">Hapus to do?</h3>
+      <p id="modalText">Anda yakin ingin menghapus to do ini?</p>
+      <div class="actions">
+        <button class="btn ghost" id="cancelDelete">Batal</button>
+        <button class="btn danger" id="confirmDelete">Ya</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="Script.js"></script>
+</body>
+</html>
